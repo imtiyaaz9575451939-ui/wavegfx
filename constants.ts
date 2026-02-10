@@ -1,7 +1,7 @@
 
 import { PricingPlan, Testimonial, FAQItem } from './types';
 
-export const BUSINESS_NAME = "EditFlow Pro";
+export const BUSINESS_NAME = "WaveGFX";
 
 export const PRICING_PLANS: PricingPlan[] = [
   {

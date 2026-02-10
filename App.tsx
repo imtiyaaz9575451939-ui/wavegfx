@@ -12,11 +12,15 @@ import {
   ArrowRight, 
   PlayCircle,
   Menu,
-  X,
+  X as CloseIcon,
   Star,
   Clock,
   ShieldCheck,
-  Award
+  Award,
+  Instagram,
+  Youtube,
+  Linkedin,
+  Twitter
 } from 'lucide-react';
 import { PRICING_PLANS, TESTIMONIALS, FAQS, BUSINESS_NAME } from './constants';
 
@@ -43,10 +47,18 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           <div className="flex items-center cursor-pointer" onClick={() => scrollToSection('hero')}>
-            <div className="bg-indigo-600 p-2 rounded-lg mr-2">
-              <PlayCircle className="text-white w-6 h-6" />
+            <div className="w-10 h-10 bg-indigo-600 rounded-lg mr-2 overflow-hidden flex items-center justify-center p-1">
+              {/* Assuming the logo file is uploaded as logo.png. Using an inline SVG-like placeholder if image loading fails */}
+              <img 
+                src="https://raw.githubusercontent.com/wavegfx/assets/main/logo.png" 
+                alt="WaveGFX Logo" 
+                className="w-full h-full object-contain"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "https://api.dicebear.com/7.x/initials/svg?seed=WG&backgroundColor=6366f1";
+                }}
+              />
             </div>
-            <span className={`text-2xl font-bold font-['Poppins'] ${scrolled ? 'text-gray-900' : 'text-gray-900'}`}>{BUSINESS_NAME}</span>
+            <span className={`text-2xl font-bold font-['Poppins'] tracking-tight ${scrolled ? 'text-gray-900' : 'text-gray-900'}`}>{BUSINESS_NAME}</span>
           </div>
 
           <div className="hidden md:flex items-center space-x-8">
@@ -64,7 +76,7 @@ const Navbar = () => {
 
           <div className="md:hidden">
             <button onClick={() => setIsOpen(!isOpen)} className="text-gray-900 p-2">
-              {isOpen ? <X className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
+              {isOpen ? <CloseIcon className="w-8 h-8" /> : <Menu className="w-8 h-8" />}
             </button>
           </div>
         </div>
@@ -94,7 +106,7 @@ const Navbar = () => {
 };
 
 const Hero = () => {
-  const whatsappUrl = "https://wa.me/91XXXXXXXXXX?text=Hi,%20I'm%20interested%20in%20your%20video%20editing%20services.%20Can%20you%20share%20more%20details?";
+  const whatsappUrl = "https://wa.me/917389256464?text=Hi,%20I'm%20interested%20in%20your%20video%20editing%20services.%20Can%20you%20share%20more%20details?";
 
   return (
     <section id="hero" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
@@ -453,7 +465,7 @@ const FAQSection = () => {
 };
 
 const FinalCTA = () => {
-  const whatsappUrl = "https://wa.me/91XXXXXXXXXX?text=Hi,%20I'm%20interested%20in%20your%20video%20editing%20services.%20Can%20you%20share%20more%20details?";
+  const whatsappUrl = "https://wa.me/917389256464?text=Hi,%20I'm%20interested%20in%20your%20video%20editing%20services.%20Can%20you%20share%20more%20details?";
 
   return (
     <section className="py-24 bg-indigo-900 text-white relative overflow-hidden">
@@ -499,38 +511,53 @@ const Footer = () => {
         <div className="grid md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center mb-6">
-              <div className="bg-indigo-600 p-2 rounded-lg mr-2">
-                <PlayCircle className="text-white w-6 h-6" />
+              <div className="w-12 h-12 bg-indigo-600 rounded-lg mr-2 overflow-hidden flex items-center justify-center p-1.5 shadow-lg shadow-indigo-900/20">
+                <img 
+                  src="https://raw.githubusercontent.com/wavegfx/assets/main/logo.png" 
+                  alt="WaveGFX Logo" 
+                  className="w-full h-full object-contain"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).src = "https://api.dicebear.com/7.x/initials/svg?seed=WG&backgroundColor=6366f1";
+                  }}
+                />
               </div>
-              <span className="text-2xl font-bold font-['Poppins'] text-white">{BUSINESS_NAME}</span>
+              <span className="text-2xl font-bold font-['Poppins'] text-white tracking-tight">{BUSINESS_NAME}</span>
             </div>
             <p className="text-lg mb-8 max-w-md leading-relaxed">
               Professional video editing service for creators who want to scale their personal brand without the stress of managing editors.
             </p>
             <div className="flex space-x-5">
-              <a href="#" className="hover:text-white transition-colors"><Target className="w-6 h-6" /></a>
-              <a href="#" className="hover:text-white transition-colors"><Zap className="w-6 h-6" /></a>
-              <a href="#" className="hover:text-white transition-colors"><Users className="w-6 h-6" /></a>
-              <a href="#" className="hover:text-white transition-colors"><MessageCircle className="w-6 h-6" /></a>
+              <a href="https://www.instagram.com/wavegfx__?igsh=eGZicWtvY2J0bGV3&utm_source=qr" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="Instagram">
+                <Instagram className="w-6 h-6" />
+              </a>
+              <a href="https://youtube.com/@wavegfx-007?si=8K4QszL3DFHi61Zw" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="YouTube">
+                <Youtube className="w-6 h-6" />
+              </a>
+              <a href="https://www.linkedin.com/in/imtiyaz-hussain-a90a931bb?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="LinkedIn">
+                <Linkedin className="w-6 h-6" />
+              </a>
+              <a href="https://x.com/imtiyaz7z?s=21" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors" aria-label="X (Twitter)">
+                <Twitter className="w-6 h-6" />
+              </a>
             </div>
           </div>
           
           <div>
             <h4 className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Quick Links</h4>
             <ul className="space-y-4">
-              <li><button onClick={() => window.scrollTo(0,0)} className="hover:text-white transition-colors">Home</button></li>
-              <li><button onClick={() => document.getElementById('pricing')?.scrollIntoView()} className="hover:text-white transition-colors">Pricing</button></li>
-              <li><button onClick={() => document.getElementById('faq')?.scrollIntoView()} className="hover:text-white transition-colors">Support</button></li>
+              <li><button onClick={() => window.scrollTo({top: 0, behavior: 'smooth'})} className="hover:text-white transition-colors">Home</button></li>
+              <li><button onClick={() => document.getElementById('pricing')?.scrollIntoView({behavior: 'smooth'})} className="hover:text-white transition-colors">Pricing</button></li>
+              <li><button onClick={() => document.getElementById('faq')?.scrollIntoView({behavior: 'smooth'})} className="hover:text-white transition-colors">Support</button></li>
               <li><button className="hover:text-white transition-colors">Case Studies</button></li>
             </ul>
           </div>
           
           <div>
             <h4 className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Contact Us</h4>
-            <ul className="space-y-4">
-              <li>Email: contact@editflowpro.com</li>
-              <li>WhatsApp: +91 98765 43210</li>
-              <li>Location: Bengaluru, India</li>
+            <ul className="space-y-4 text-sm md:text-base">
+              <li>Email: imtiyaaz9575451939@gmail.com</li>
+              <li>WhatsApp: +91-7389256464</li>
+              <li>Location: Jabalpur, India</li>
               <li>Hours: Mon-Fri, 10am - 7pm</li>
             </ul>
           </div>
@@ -564,7 +591,7 @@ const App = () => {
       
       {/* Floating WhatsApp CTA for Mobile */}
       <a 
-        href="https://wa.me/91XXXXXXXXXX"
+        href="https://wa.me/917389256464"
         target="_blank"
         rel="noopener noreferrer"
         className="fixed bottom-6 right-6 z-50 md:hidden bg-green-500 text-white p-4 rounded-full shadow-2xl animate-bounce"
